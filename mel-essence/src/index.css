@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --rose-primary: #ff5580;
+  --rose-light: #ff91aa;
+  --gold-primary: #d4a017;
+  --gold-light: #f5c842;
+  --blush: #fdf2f5;
+  --champagne: #f9e8c4;
+  --text-dark: #2a1a1f;
+  --text-muted: #7a5c65;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text-dark);
+  background-color: #fffbfc;
+  overflow-x: hidden;
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--blush);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rose-light);
+  border-radius: 10px;
+}
+
+/* Gold shimmer text */
+.gold-text {
+  background: linear-gradient(90deg, #d4a017, #f5c842, #b8860b, #f5c842, #d4a017);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Decorative divider */
+.gold-divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-light), var(--gold-primary), var(--gold-light), transparent);
+}
+
+/* Button styles */
+.btn-primary {
+  background: linear-gradient(135deg, #ff5580, #ff91aa);
+  color: white;
+  padding: 0.85rem 2.2rem;
+  border-radius: 50px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgba(255, 85, 128, 0.3);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 32px rgba(255, 85, 128, 0.45);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--gold-primary);
+  padding: 0.75rem 2rem;
+  border-radius: 50px;
+  border: 1.5px solid var(--gold-primary);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.btn-outline:hover {
+  background: var(--gold-primary);
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Card hover */
+.product-card:hover .product-img {
+  transform: scale(1.06);
+}
+
+/* Fade animations */
+.animate-delay-100 { animation-delay: 0.1s; }
+.animate-delay-200 { animation-delay: 0.2s; }
+.animate-delay-300 { animation-delay: 0.3s; }
+.animate-delay-400 { animation-delay: 0.4s; }
+.animate-delay-500 { animation-delay: 0.5s; }
+
+.opacity-0 { opacity: 0; }
